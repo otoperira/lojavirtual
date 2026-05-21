@@ -6,10 +6,8 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-// --- ROTAS PÚBLICAS ---
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// --- SISTEMA DE AUTENTICAÇÃO MANUAL (Resolve o erro do auth.php em falta) ---
 Route::get('/login', function () {
     return view('auth.login');
 })->name('login');
@@ -38,7 +36,6 @@ Route::post('/logout', function (Request $request) {
 })->name('logout');
 
 
-// --- GRUPO PROTEGIDO (SÓ PARA LOGADOS) ---
 Route::middleware(['auth'])->group(function () {
     
     Route::get('/products', [ProductsController::class, 'index'])->name('products.index');
