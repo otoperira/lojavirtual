@@ -7,7 +7,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#050a12] text-white font-sans min-h-screen">
-
     <div class="flex">
         <aside class="w-64 bg-black min-h-screen border-r border-gray-800 p-6">
             <h1 class="text-xl font-black text-white uppercase italic tracking-tighter mb-10">
@@ -19,7 +18,6 @@
                 <a href="#" class="block text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-yellow-400 transition">Tipos</a>
             </nav>
         </aside>
-
         <main class="flex-1 p-10">
             <div class="max-w-6xl mx-auto">
                 
@@ -54,18 +52,24 @@
                                 <td class="p-5 text-right">
                                     <div class="flex justify-end gap-2">
                                         <a href="{{ url('/products/update/'.$product->id) }}" class="bg-gray-800 hover:bg-white hover:text-black px-3 py-2 text-[9px] font-black uppercase transition">Editar</a>
-                                        <a href="{{ url('/products/delete/'.$product->id) }}" class="bg-red-900/20 text-red-500 hover:bg-red-600 hover:text-white px-3 py-2 text-[9px] font-black uppercase transition">Excluir</a>
+                                        <form action="{{ url('/products/delete/'.$product->id) }}" method="POST" style="display:inline">
+                                            @csrf
+                                            <button type="submit" class="bg-red-900/20 text-red-500 hover:bg-red-600 hover:text-white px-3 py-2 text-[9px] font-black uppercase transition">Excluir</button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>
                             @endforeach
                         </tbody>
                     </table>
+
+                    <div class="p-5">
+                        {{ $products->links() }}
+                    </div>
                 </div>
 
             </div>
         </main>
     </div>
-
 </body>
 </html>

@@ -11,9 +11,6 @@ use Illuminate\Support\Facades\DB;
 
 class ProductsController extends Controller
 {
-    /**
-     * Exibe o relatório na tela com filtros aplicados.
-     */
     public function report(Request $request)
     {
         $products = DB::table('products')
@@ -35,9 +32,6 @@ class ProductsController extends Controller
         ]);
     }
 
-    /**
-     * Gera o PDF do relatório seguindo o padrão do professor.
-     */
     public function reportPdf(Request $request)
     {
         $products = DB::table('products')
@@ -68,7 +62,7 @@ class ProductsController extends Controller
     public function index()
     {
         return view('products.index', [
-            'products' => Product::with('type')->get()
+            'products' => Product::with('type')->paginate(10)
         ]);
     }
 

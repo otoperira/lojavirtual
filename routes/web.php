@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProductsController;
-use App\Http\Controllers\HomeController; 
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -35,19 +35,17 @@ Route::post('/logout', function (Request $request) {
     return redirect('/');
 })->name('logout');
 
-
 Route::middleware(['auth'])->group(function () {
-    
+
     Route::get('/products', [ProductsController::class, 'index'])->name('products.index');
-    
+    Route::get('/products/report', [ProductsController::class, 'report'])->name('products.report');
+    Route::get('/products/report/pdf', [ProductsController::class, 'reportPdf'])->name('products.reportPdf');
+
     Route::get('/products/new', [ProductsController::class, 'create'])->name('products.create');
     Route::post('/products/new', [ProductsController::class, 'store'])->name('products.store');
 
     Route::get('/products/update/{id}', [ProductsController::class, 'edit'])->name('products.edit');
     Route::post('/products/update', [ProductsController::class, 'update'])->name('products.update');
-    
-    Route::get('/products/delete/{id}', [ProductsController::class, 'destroy'])->name('products.destroy');
 
-    Route::get('/products/report', [ProductsController::class, 'report'])->name('products.report');
-    Route::get('/products/report/pdf', [ProductsController::class, 'reportPdf'])->name('products.reportPdf');
+    Route::post('/products/delete/{id}', [ProductsController::class, 'destroy'])->name('products.destroy');
 });
