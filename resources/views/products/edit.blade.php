@@ -38,7 +38,7 @@
                         <select name="type_id" required class="w-full bg-black border-gray-700 text-white p-3 text-sm focus:border-yellow-400 outline-none">
                             @foreach($types as $type)
                                 <option value="{{ $type->id }}" {{ $product->type_id == $type->id ? 'selected' : '' }}>
-                                    {{ $type->name }}
+                                    {{ mb_strtoupper($type->name, 'UTF-8') }}
                                 </option>
                             @endforeach
                         </select>

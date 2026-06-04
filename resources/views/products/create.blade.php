@@ -41,7 +41,7 @@
                         <select name="type_id" required class="w-full bg-black border border-gray-700 text-white p-3 text-sm focus:border-yellow-400 outline-none">
                             <option value="">Selecione um gênero...</option>
                             @foreach($types as $type)
-                                <option value="{{ $type->id }}">{{ strtoupper($type->name) }}</option>
+                                <option value="{{ $type->id }}">{{ mb_strtoupper($type->name, 'UTF-8') }}</option>
                             @endforeach
                         </select>
                     </div>

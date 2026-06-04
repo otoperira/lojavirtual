@@ -37,7 +37,7 @@
                             <option value="">Todos</option>
                             @foreach($types as $type)
                                 <option value="{{ $type->id }}" {{ request('type_id') == $type->id ? 'selected' : '' }}>
-                                    {{ strtoupper($type->name) }}
+                                    {{ mb_strtoupper($type->name, 'UTF-8') }}
                                 </option>
                             @endforeach
                         </select>

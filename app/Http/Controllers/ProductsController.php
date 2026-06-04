@@ -15,10 +15,7 @@ class ProductsController extends Controller
     {
         $products = DB::table('products')
             ->join('types', 'products.type_id', '=', 'types.id')
-            ->select(
-                'products.*',
-                'types.name as type_name'
-            )
+            ->select('products.*', 'types.name as type_name')
             ->when($request->name, fn ($query, $name) => $query->where('products.name', 'like', "%{$name}%"))
             ->when($request->type_id, fn ($query, $typeId) => $query->where('products.type_id', $typeId))
             ->when($request->min_quantity, fn ($query, $quantity) => $query->where('products.quantity', '>=', $quantity))
@@ -36,18 +33,7 @@ class ProductsController extends Controller
     {
         $products = DB::table('products')
             ->join('types', 'products.type_id', '=', 'types.id')
-            ->select(
-                'products.id',
-                'products.name',
-                'products.description',
-                'products.quantity',
-                'products.price',
-                'products.image',
-                'products.type_id',
-                'types.name as type_name',
-                'products.created_at',
-                'products.updated_at'
-            )
+            ->select('products.id', 'products.name', 'products.description', 'products.quantity', 'products.price', 'products.image', 'products.type_id', 'types.name as type_name', 'products.created_at', 'products.updated_at')
             ->when($request->name, fn ($query, $name) => $query->where('products.name', 'like', "%{$name}%"))
             ->when($request->type_id, fn ($query, $typeId) => $query->where('products.type_id', $typeId))
             ->when($request->min_quantity, fn ($query, $quantity) => $query->where('products.quantity', '>=', $quantity))
@@ -74,10 +60,10 @@ class ProductsController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|min:2|max:50',
-            'quantity' => 'required|gt:0',
-            'price' => 'required|gt:0',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
+            'name'     => 'required|min:2|max:50',
+            'quantity' => 'required|numeric|gt:0',
+            'price'    => 'required|numeric|gt:0',
+            'image'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
         ]);
 
         $imagePath = $request->hasFile('image') 
@@ -86,12 +72,12 @@ class ProductsController extends Controller
 
         try {
             Product::create([
-                'name' => $request->name,
+                'name'        => $request->name,
                 'description' => $request->description,
-                'quantity' => $request->quantity,
-                'price' => $request->price,
-                'image' => $imagePath,
-                'type_id' => $request->type_id
+                'quantity'    => $request->quantity,
+                'price'       => $request->price,
+                'image'       => $imagePath,
+                'type_id'     => $request->type_id
             ]);
             return redirect('/products')->with('success', 'DVD cadastrado com sucesso!');
         } catch(\Exception $e) {
@@ -112,10 +98,10 @@ class ProductsController extends Controller
     public function update(Request $request)
     {
         $request->validate([
-            'name' => 'required|min:2|max:50',
-            'quantity' => 'required|gt:0',
-            'price' => 'required|gt:0',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
+            'name'     => 'required|min:2|max:50',
+            'quantity' => 'required|numeric|gt:0',
+            'price'    => 'required|numeric|gt:0',
+            'image'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
         ]);
 
         $product = Product::findOrFail($request->id);
@@ -126,12 +112,12 @@ class ProductsController extends Controller
         }
 
         $product->update([
-            'name' => $request->name,
+            'name'        => $request->name,
             'description' => $request->description,
-            'quantity' => $request->quantity,
-            'price' => $request->price,
-            'image' => $imagePath,
-            'type_id' => $request->type_id
+            'quantity'    => $request->quantity,
+            'price'       => $request->price,
+            'image'       => $imagePath,
+            'type_id'     => $request->type_id
         ]);
 
         return redirect('/products')->with('success', 'Dados do DVD atualizados!');
